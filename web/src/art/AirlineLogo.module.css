@@ -1,0 +1,46 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.light {
+  color: var(--terminal-white);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Each airline sets its name a little differently. */
+.wmZ1 {
+  letter-spacing: 0.01em;
+}
+
+.wmZ2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.wmZ3 {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.wmZ4 {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-size: 1.15em;
+}
+
+.wmZ5 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}

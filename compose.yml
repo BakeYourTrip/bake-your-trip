@@ -1,0 +1,108 @@
+name: byt
+
+volumes:
+  pgdata:
+
+services:
+  postgres:
+    image: postgres:16
+    mem_limit: 512m
+    command: ["postgres", "-c", "timezone=Asia/Kolkata", "-c", "shared_buffers=128MB", "-c", "max_connections=100"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      BYT_DB_PASSWORD: ${BYT_DB_PASSWORD}
+      OPS_READONLY_PASSWORD: ${OPS_READONLY_PASSWORD}
+      TZ: Asia/Kolkata
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init/01-init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    mem_limit: 512m
+    command: ["start-dev", "--import-realm", "--http-port=8180"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      JAVA_OPTS_KC_HEAP: "-XX:MaxRAMPercentage=65 -XX:MinRAMPercentage=30"
+      BYT_INTEGRATION_SECRET: ${BYT_INTEGRATION_SECRET:-byt-integration-dev}
+    ports: ["8180:8180"]
+    volumes:
+      - ./keycloak/realm-byt.json:/opt/keycloak/data/import/realm-byt.json:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"status": "UP"' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  byt-core:
+    build: { context: ., dockerfile: core/Dockerfile }
+    image: byt/core:local
+    mem_limit: 768m
+    depends_on:
+      postgres: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      BYT_DB_URL: ${BYT_DB_URL}
+      BYT_DB_USER: ${BYT_DB_USER}
+      BYT_DB_PASSWORD: ${BYT_DB_PASSWORD}
+      KC_ISSUER: ${KC_ISSUER}
+      KC_PUBLIC_ISSUER: ${KC_PUBLIC_ISSUER:-http://localhost:8180/realms/byt}
+      WS_INTG01_PASSWORD: ${WS_INTG01_PASSWORD}
+      AIRLINE_HUB_URL: ${AIRLINE_HUB_URL}
+      AIRLINE_HUB_KEY: ${AIRLINE_HUB_KEY}
+      AIRLINE_EVENT_SECRET: ${AIRLINE_EVENT_SECRET}
+      REFUND_AUTO_APPROVE_PAISE: ${REFUND_AUTO_APPROVE_PAISE:-1000000}
+      WEBHOOK_WORKERS: ${WEBHOOK_WORKERS:-4}
+      SOAP_POOL_SIZE: ${SOAP_POOL_SIZE:-4}
+      SOAP_QUEUE_CAPACITY: ${SOAP_QUEUE_CAPACITY:-50}
+      RPT_REFRESH_CRON: ${RPT_REFRESH_CRON:-0 */5 * * * *}
+      BYT_CLOCK_DATE: ${BYT_CLOCK_DATE:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  byt-web:
+    build: { context: ./web }
+    image: byt/web:local
+    mem_limit: 64m
+    depends_on:
+      byt-core: { condition: service_healthy }
+    environment:
+      KEYCLOAK_URL: ${KEYCLOAK_PUBLIC_URL:-http://localhost:8180}
+    ports: ["3000:80"]
+
+  airline-hub-stub:
+    image: wiremock/wiremock:3.9.1
+    profiles: ["dev-stubs"]
+    mem_limit: 128m
+    command: ["--port", "8090", "--global-response-templating", "--disable-banner"]
+    volumes:
+      - ./stubs/airline-hub:/home/wiremock:ro
+    ports: ["8090:8090"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8090/__admin/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 20

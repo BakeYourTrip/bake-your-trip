@@ -1,0 +1,68 @@
+.mascot {
+  display: block;
+  overflow: visible;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.5s infinite;
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+.antenna {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.typing .antenna {
+  animation: wobble 0.9s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.dot1,
+.dot2,
+.dot3 {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.dot2 {
+  animation-delay: 0.15s;
+}
+
+.dot3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}

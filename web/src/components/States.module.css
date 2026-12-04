@@ -1,0 +1,90 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius-28);
+  box-shadow: var(--shadow-1);
+  border: 1px solid rgba(18, 38, 63, 0.05);
+}
+
+.art {
+  width: min(15rem, 70vw);
+}
+
+.title {
+  font-size: var(--fs-24);
+}
+
+.body {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  color: var(--ink-soft);
+}
+
+.body p {
+  max-width: 36ch;
+}
+
+.errorPage {
+  background: var(--red-50);
+  border-color: rgba(192, 54, 44, 0.15);
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-12);
+  background: var(--red-50);
+  border: 1px solid rgba(192, 54, 44, 0.25);
+  color: var(--red-700);
+}
+
+.errorIcon {
+  flex: none;
+}
+
+.message {
+  font-weight: 700;
+  color: var(--ink);
+  max-width: 60ch;
+}
+
+.error .message {
+  color: var(--red-700);
+  flex: 1 1 14rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skeleton {
+  display: block;
+  border-radius: var(--radius-12);
+  background: linear-gradient(100deg, #e8e5de 30%, #f6f4ef 50%, #e8e5de 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -120% 0;
+  }
+}

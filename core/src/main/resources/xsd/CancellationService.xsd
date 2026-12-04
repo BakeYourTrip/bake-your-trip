@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CancellationService, urn:byt:core:v1 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:b="urn:byt:core:v1"
+           targetNamespace="urn:byt:core:v1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="CxPnr">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9]{6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CxResultCd">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="S|W|E"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CxReasonCd">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="VOL|INV|SCH|MED|DUP"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="CxSegStatus">
+    <xs:sequence>
+      <xs:element name="SegId" type="xs:long"/>
+      <xs:element name="SegStat" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="CancelBookingRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:CxPnr"/>
+        <xs:element name="RsnCd" type="b:CxReasonCd"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CancelBookingRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:CxResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="Pnr" type="xs:string" minOccurs="0"/>
+        <xs:element name="BkgStat" type="xs:string" minOccurs="0"/>
+        <xs:element name="Seg" type="b:CxSegStatus" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CancelSegmentRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:CxPnr"/>
+        <xs:element name="SegId" type="xs:long"/>
+        <xs:element name="RsnCd" type="b:CxReasonCd"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CancelSegmentRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:CxResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="Pnr" type="xs:string" minOccurs="0"/>
+        <xs:element name="BkgStat" type="xs:string" minOccurs="0"/>
+        <xs:element name="Seg" type="b:CxSegStatus" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

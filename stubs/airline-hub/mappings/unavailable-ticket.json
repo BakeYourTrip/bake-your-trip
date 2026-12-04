@@ -1,0 +1,14 @@
+{
+  "name": "carrier unavailable (ticket numbers starting 9998)",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/hub/v1/(cancellations|refunds|reissues)",
+    "bodyPatterns": [ { "matchesJsonPath": "$[?(@.ticketNo =~ /9998.*/)]" } ]
+  },
+  "response": {
+    "status": 503,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "code": "HUB-503", "message": "The carrier is unavailable" }
+  }
+}

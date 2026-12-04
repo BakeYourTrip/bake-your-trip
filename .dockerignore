@@ -1,0 +1,10 @@
+**/target
+**/node_modules
+web
+docs
+stubs
+openapi
+.git
+.github
+.env
+.idea

@@ -1,0 +1,8 @@
+.name {
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-condensed);
+  font-size: var(--fs-18);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}

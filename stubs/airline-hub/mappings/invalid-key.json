@@ -1,0 +1,10 @@
+{
+  "name": "request without the hub key",
+  "priority": 10,
+  "request": { "urlPathPattern": "/hub/v1/.*" },
+  "response": {
+    "status": 401,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "code": "HUB-401", "message": "Invalid hub key" }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "refund",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/hub/v1/refunds",
+    "headers": { "X-Hub-Key": { "equalTo": "hub-dev-key" } }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "reference": "RF{{randomValue length=8 type='NUMERIC'}}",
+      "detail": "refund accepted"
+    },
+    "transformers": ["response-template"]
+  }
+}

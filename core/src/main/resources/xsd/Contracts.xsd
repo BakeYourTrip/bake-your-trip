@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- All service contracts of urn:byt:core:v1 in one schema, used to validate incoming messages -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:byt:core:v1"
+           elementFormDefault="qualified">
+  <xs:include schemaLocation="RefundService.xsd"/>
+  <xs:include schemaLocation="FareRuleService.xsd"/>
+  <xs:include schemaLocation="CancellationService.xsd"/>
+  <xs:include schemaLocation="ReissueService.xsd"/>
+  <xs:include schemaLocation="PaymentService.xsd"/>
+</xs:schema>

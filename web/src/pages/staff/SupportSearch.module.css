@@ -1,0 +1,29 @@
+.finders {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  align-items: start;
+}
+
+.pnr {
+  font-family: var(--font-condensed);
+  font-size: var(--fs-24);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.people {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

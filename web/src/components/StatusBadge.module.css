@@ -1,0 +1,50 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--tint);
+  color: var(--ink-tone);
+  font-size: var(--fs-14);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.code {
+  margin-left: 0.15rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-tone);
+  color: var(--tint);
+  font-family: var(--font-condensed);
+  font-size: var(--fs-12);
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.green {
+  --tint: var(--green-50);
+  --ink-tone: var(--green-700);
+}
+
+.amber {
+  --tint: var(--amber-50);
+  --ink-tone: var(--amber-700);
+}
+
+.red {
+  --tint: var(--red-50);
+  --ink-tone: var(--red-700);
+}
+
+.blue {
+  --tint: var(--blue-50);
+  --ink-tone: var(--blue-700);
+}
+
+.grey {
+  --tint: var(--concourse-grey);
+  --ink-tone: var(--ink-soft);
+}

@@ -1,0 +1,20 @@
+{
+  "name": "flight status",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/hub/v1/flights/[^/]+/[^/]+/[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "headers": { "X-Hub-Key": { "equalTo": "hub-dev-key" } }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "carrier": "{{request.pathSegments.[3]}}",
+      "date": "{{request.pathSegments.[5]}}",
+      "statusCd": "ONT",
+      "delayMin": 0
+    },
+    "transformers": ["response-template"]
+  }
+}

@@ -1,0 +1,237 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Segmented tabs */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--page-sunk);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--t-base) var(--ease),
+    color var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.selected {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.35rem;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 38, 63, 0.08);
+  font-size: var(--fs-12);
+}
+
+.selected .count {
+  background: var(--signage-yellow);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Trip card */
+.trip {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-28);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  border: 1px solid rgba(18, 38, 63, 0.05);
+  transition:
+    transform var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease);
+}
+
+.trip:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+}
+
+.thumb {
+  position: relative;
+  min-height: 7rem;
+  aspect-ratio: 16 / 6;
+  overflow: hidden;
+}
+
+.thumbArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.thumbCode {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  padding: 0.1rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 22, 39, 0.9);
+  color: #fff;
+  font-weight: 700;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+  align-content: center;
+  padding: var(--space-4);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.airline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+/* The whole card is one link target. */
+.route {
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.route::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.route:focus-visible {
+  outline: none;
+}
+
+.route:focus-visible::after {
+  outline: var(--focus);
+  outline-offset: -3px;
+}
+
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  color: var(--ink-soft);
+  font-size: var(--fs-14);
+}
+
+.when span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ref {
+  font-variant-numeric: tabular-nums;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.total {
+  margin-left: auto;
+  font-family: var(--font-condensed);
+  font-size: var(--fs-28);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.refund {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.7rem 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+.amber {
+  background: var(--amber-50);
+  color: var(--amber-700);
+}
+
+.green {
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+.red {
+  background: var(--red-50);
+  color: var(--red-700);
+}
+
+@media (min-width: 640px) {
+  .trip {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .thumb {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .body {
+    padding: var(--space-4) var(--space-5);
+  }
+}

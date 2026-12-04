@@ -1,0 +1,114 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-40);
+}
+
+h2 {
+  font-size: var(--fs-28);
+}
+
+h3 {
+  font-size: var(--fs-20);
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+/* Links on light surfaces use navy; links inside white cards opt in to info blue through .link. */
+a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--yellow-300);
+  color: var(--apron-navy);
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: var(--fs-32);
+  }
+
+  h2 {
+    font-size: var(--fs-24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: the ticket only. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  [data-noprint] {
+    display: none !important;
+  }
+}

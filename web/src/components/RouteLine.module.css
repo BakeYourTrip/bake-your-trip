@@ -1,0 +1,61 @@
+.route {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+.dark {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.dotEnd {
+  background: currentColor;
+}
+
+.dash {
+  flex: 1;
+  min-width: 0.5rem;
+  height: 0;
+  border-top: 2px dashed currentColor;
+  opacity: 0.55;
+}
+
+.plane {
+  flex: none;
+  color: var(--apron-navy);
+}
+
+.dark .plane {
+  color: var(--signage-yellow);
+}
+
+.above {
+  color: var(--ink);
+  font-size: var(--fs-14);
+}
+
+.dark .above {
+  color: #fff;
+}
+
+.below {
+  font-weight: 400;
+}

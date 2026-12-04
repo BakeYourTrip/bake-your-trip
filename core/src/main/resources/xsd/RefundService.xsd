@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RefundService, urn:byt:core:v1 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:b="urn:byt:core:v1"
+           targetNamespace="urn:byt:core:v1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="RfPnr">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9]{6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RfSegIds">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]{1,18}(,[0-9]{1,18})*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RfResultCd">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="S|W|E"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RfReasonCd">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="VOL|INV|SCH|MED|DUP"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RfStatusCd">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="P|A|R|D|X"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="RfPaise">
+    <xs:simpleContent>
+      <xs:extension base="xs:long">
+        <xs:attribute name="cur" type="xs:string" use="optional" default="INR"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="RfSegLine">
+    <xs:sequence>
+      <xs:element name="SegId" type="xs:long"/>
+      <xs:element name="BaseFare" type="b:RfPaise"/>
+      <xs:element name="PnltyAmt" type="b:RfPaise"/>
+      <xs:element name="TaxAmt" type="b:RfPaise"/>
+      <xs:element name="RfndAmt" type="b:RfPaise"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="QuoteRefundRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:RfPnr"/>
+        <xs:element name="SegIds" type="b:RfSegIds" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="QuoteRefundRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:RfResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="Seg" type="b:RfSegLine" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element name="ReqAmt" type="b:RfPaise" minOccurs="0"/>
+        <xs:element name="PnltyAmt" type="b:RfPaise" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="RequestRefundRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:RfPnr"/>
+        <xs:element name="SegIds" type="b:RfSegIds"/>
+        <xs:element name="RsnCd" type="b:RfReasonCd"/>
+        <xs:element name="ReqBy">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+              <xs:maxLength value="40"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+        <xs:element name="ClntRef" minOccurs="0">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:minLength value="1"/>
+              <xs:maxLength value="64"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="RequestRefundRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:RfResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="RfndRef" type="xs:string" minOccurs="0"/>
+        <xs:element name="ReqAmt" type="b:RfPaise" minOccurs="0"/>
+        <xs:element name="PnltyAmt" type="b:RfPaise" minOccurs="0"/>
+        <xs:element name="Sts" type="b:RfStatusCd" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetRefundStatusRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="RfndRef">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:pattern value="RF[0-9]{8}"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetRefundStatusRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:RfResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="RfndRef" type="xs:string" minOccurs="0"/>
+        <xs:element name="Pnr" type="xs:string" minOccurs="0"/>
+        <xs:element name="SegIds" type="xs:string" minOccurs="0"/>
+        <xs:element name="ReqAmt" type="b:RfPaise" minOccurs="0"/>
+        <xs:element name="PnltyAmt" type="b:RfPaise" minOccurs="0"/>
+        <xs:element name="Sts" type="b:RfStatusCd" minOccurs="0"/>
+        <xs:element name="RsnCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ReqBy" type="xs:string" minOccurs="0"/>
+        <xs:element name="ApprBy" type="xs:string" minOccurs="0"/>
+        <xs:element name="ReqDt" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="UpdDt" type="xs:dateTime" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

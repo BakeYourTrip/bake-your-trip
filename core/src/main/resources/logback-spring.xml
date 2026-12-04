@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <springProperty scope="context" name="service" source="spring.application.name" defaultValue="byt-core"/>
+
+  <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+      <includeContext>false</includeContext>
+      <fieldNames>
+        <timestamp>ts</timestamp>
+        <message>msg</message>
+        <version>[ignore]</version>
+        <logger>logger</logger>
+        <thread>[ignore]</thread>
+        <levelValue>[ignore]</levelValue>
+      </fieldNames>
+      <mdcKeyFieldName>traceId=trace_id</mdcKeyFieldName>
+      <mdcKeyFieldName>spanId=span_id</mdcKeyFieldName>
+      <customFields>{"service":"${service}"}</customFields>
+    </encoder>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="JSON"/>
+  </root>
+</configuration>

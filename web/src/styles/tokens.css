@@ -1,0 +1,116 @@
+:root {
+  /* Brand colour */
+  --apron-navy: #12263f;
+  --signage-yellow: #ffc20e;
+  --concourse-grey: #e7eaee;
+  --terminal-white: #ffffff;
+  --departure-green: #1b8a5a;
+  --cancelled-red: #c0362c;
+  --delay-amber: #d9822b;
+  --info-blue: #2f6fb5;
+
+  /* Navy family (dark surfaces) */
+  --navy-950: #0a1627;
+  --navy-900: #0e1e33;
+  --navy-800: #12263f;
+  --navy-700: #1b3555;
+  --navy-600: #284a73;
+  --navy-500: #3d6190;
+  --navy-300: #9fb3cc;
+  --navy-200: #c9d5e4;
+
+  /* Yellow family */
+  --yellow-50: #fff8e0;
+  --yellow-100: #fff0bd;
+  --yellow-300: #ffd75e;
+  --yellow-400: #ffcb2e;
+  --yellow-600: #d99f00;
+
+  /* Tints used for status and info panels */
+  --green-50: #e6f5ee;
+  --green-700: #136843;
+  --red-50: #fbebe9;
+  --red-700: #9e2a21;
+  --amber-50: #fcf0e2;
+  --amber-700: #8f4f0c;
+  --blue-50: #e8f0f9;
+  --blue-700: #24578f;
+
+  /* Sky gradient family */
+  --sky-dawn-peach: #ffd8bf;
+  --sky-blue: #6fb6e8;
+  --sky-dusk-navy: #14233f;
+  --sky-sunset-coral: #ff7a59;
+  --sky-teal: #1fa6a0;
+
+  /* Surfaces and lines */
+  --page: #f6f4ef;
+  --page-sunk: #efece5;
+  --surface: #ffffff;
+  --surface-tint: #fbfaf7;
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-dark: rgba(14, 30, 51, 0.72);
+  --line: #d8dde4;
+  --line-strong: #b9c2cd;
+  --ink: var(--apron-navy);
+  --ink-soft: #44546a;
+  --ink-faint: #5d6c80;
+
+  /* Typography */
+  --font-display: 'Outfit', 'Segoe UI', Arial, sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', Arial, sans-serif;
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-28: 1.75rem;
+  --fs-32: 2rem;
+  --fs-40: 2.5rem;
+  --fs-56: 3.5rem;
+  --measure: 70ch;
+
+  /* Shape and spacing */
+  --radius: 12px;
+  --radius-12: 12px;
+  --radius-20: 20px;
+  --radius-28: 28px;
+  --radius-pill: 999px;
+  --gutter: 1rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --page-width: 72rem;
+
+  /* Depth */
+  --shadow-1: 0 1px 2px rgba(18, 38, 63, 0.06), 0 2px 8px rgba(18, 38, 63, 0.06);
+  --shadow-2: 0 2px 6px rgba(18, 38, 63, 0.07), 0 10px 28px rgba(18, 38, 63, 0.1);
+  --shadow-3: 0 6px 14px rgba(18, 38, 63, 0.1), 0 28px 60px -12px rgba(18, 38, 63, 0.3);
+  --shadow-glow: 0 10px 30px -8px rgba(255, 194, 14, 0.7);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-base: 180ms;
+
+  /* Focus ring: blue on light surfaces, yellow on navy surfaces */
+  --ring: var(--info-blue);
+  --focus: 3px solid var(--ring);
+
+  /* Header height, used by sticky bars */
+  --header-h: 4rem;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --header-h: 4.5rem;
+    --gutter: 1.5rem;
+  }
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ReissueService, urn:byt:core:v1 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:b="urn:byt:core:v1"
+           targetNamespace="urn:byt:core:v1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="RiPnr">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9]{6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RiResultCd">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="S|W|E"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RiFltNo">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9]{2} ?[0-9]{1,4}"/>
+      <xs:maxLength value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="RiPaise">
+    <xs:simpleContent>
+      <xs:extension base="xs:long">
+        <xs:attribute name="cur" type="xs:string" use="optional" default="INR"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:element name="QuoteReissueRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:RiPnr"/>
+        <xs:element name="SegId" type="xs:long"/>
+        <xs:element name="NewDepDate" type="xs:date"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="QuoteReissueRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:RiResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="SegId" type="xs:long" minOccurs="0"/>
+        <xs:element name="NewDepDate" type="xs:date" minOccurs="0"/>
+        <xs:element name="ChngFee" type="b:RiPaise" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ReissueTicketRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:RiPnr"/>
+        <xs:element name="SegId" type="xs:long"/>
+        <xs:element name="NewDepDate" type="xs:date"/>
+        <xs:element name="FltNo" type="b:RiFltNo"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ReissueTicketRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:RiResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="SegId" type="xs:long" minOccurs="0"/>
+        <xs:element name="TktNo" type="xs:string" minOccurs="0"/>
+        <xs:element name="FltNo" type="xs:string" minOccurs="0"/>
+        <xs:element name="DepDt" type="xs:dateTime" minOccurs="0"/>
+        <xs:element name="ChngFee" type="b:RiPaise" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

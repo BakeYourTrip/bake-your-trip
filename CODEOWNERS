@@ -1,0 +1,21 @@
+# Owners by area. First match wins for review requests.
+*                                   @bakeyourtrip/platform
+/core/src/main/java/com/bakeyourtrip/booking/     @bakeyourtrip/bookings
+/core/src/main/java/com/bakeyourtrip/traveller/   @bakeyourtrip/bookings
+/core/src/main/java/com/bakeyourtrip/trip/        @bakeyourtrip/bookings
+/core/src/main/java/com/bakeyourtrip/refund/      @bakeyourtrip/payments
+/core/src/main/java/com/bakeyourtrip/payment/     @bakeyourtrip/payments
+/core/src/main/java/com/bakeyourtrip/farerule/    @bakeyourtrip/payments
+/core/src/main/java/com/bakeyourtrip/cancel/      @bakeyourtrip/bookings @bakeyourtrip/payments
+/core/src/main/java/com/bakeyourtrip/reissue/     @bakeyourtrip/bookings
+/core/src/main/java/com/bakeyourtrip/supplier/    @bakeyourtrip/suppliers
+/core/src/main/java/com/bakeyourtrip/webhook/     @bakeyourtrip/integrations
+/core/src/main/java/com/bakeyourtrip/askbyt/      @bakeyourtrip/care-tools
+/core/src/main/java/com/bakeyourtrip/reporting/   @bakeyourtrip/data
+/core/src/main/java/com/bakeyourtrip/security/    @bakeyourtrip/platform
+/db/                                @bakeyourtrip/platform @bakeyourtrip/payments
+/keycloak/                          @bakeyourtrip/platform
+/web/                               @bakeyourtrip/web
+/stubs/                             @bakeyourtrip/suppliers
+/docs/                              @bakeyourtrip/platform
+/.github/                           @bakeyourtrip/platform

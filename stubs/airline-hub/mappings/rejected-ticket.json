@@ -1,0 +1,14 @@
+{
+  "name": "ticket the airline rejects (ticket numbers starting 9999)",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/hub/v1/(cancellations|refunds|reissues)",
+    "bodyPatterns": [ { "matchesJsonPath": "$[?(@.ticketNo =~ /9999.*/)]" } ]
+  },
+  "response": {
+    "status": 422,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "code": "RF-120", "message": "The airline rejected the request for this ticket" }
+  }
+}

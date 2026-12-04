@@ -1,0 +1,43 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The cloud rows are drawn twice side by side, so moving by one row width loops without a seam. */
+.driftFar {
+  animation: drift 220s linear infinite;
+}
+
+.driftMid {
+  animation: drift 150s linear infinite;
+}
+
+.driftNear {
+  animation: drift 95s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-1600px);
+  }
+}
+
+.plane {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}

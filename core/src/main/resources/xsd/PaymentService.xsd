@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PaymentService, urn:byt:core:v1 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:b="urn:byt:core:v1"
+           targetNamespace="urn:byt:core:v1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="PyPnr">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9]{6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PyResultCd">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="S|W|E"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="PyPaise">
+    <xs:simpleContent>
+      <xs:extension base="xs:long">
+        <xs:attribute name="cur" type="xs:string" use="optional" default="INR"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="PyPayment">
+    <xs:sequence>
+      <xs:element name="TxnId" type="xs:long"/>
+      <xs:element name="PgCd" type="xs:string"/>
+      <xs:element name="Amt" type="b:PyPaise"/>
+      <xs:element name="TxnSts" type="xs:string"/>
+      <xs:element name="TxnDt" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PyLedgerRow">
+    <xs:sequence>
+      <xs:element name="LdgrId" type="xs:long"/>
+      <xs:element name="RfndRef" type="xs:string"/>
+      <xs:element name="TxnTyp" type="xs:string"/>
+      <xs:element name="CrAmt" type="b:PyPaise"/>
+      <xs:element name="PostSts" type="xs:string"/>
+      <xs:element name="PostDt" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="PgRef" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="GetPaymentsRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:PyPnr"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetPaymentsRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:PyResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="Payment" type="b:PyPayment" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetRefundLedgerRq">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Pnr" type="b:PyPnr"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetRefundLedgerRs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ResultCd" type="b:PyResultCd"/>
+        <xs:element name="ErrCd" type="xs:string" minOccurs="0"/>
+        <xs:element name="ErrTxt" type="xs:string" minOccurs="0"/>
+        <xs:element name="Ledger" type="b:PyLedgerRow" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
